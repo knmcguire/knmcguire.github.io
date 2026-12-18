@@ -39,13 +39,13 @@ At least I have finalized a couple of projects, and I now have a couple of clien
 
 Of course I had great fun with the project where I joined team [b-robotized](https://en.b-robotized.com/) for the [AI for Industry Challenge](https://www.intrinsic.ai/events/ai-for-industry-challenge). Unfortunately, with challenges, once you are out of the race, that's the end of the project, and that is also what happened. We made it through the qualification and into the first official round, but in early August we found out that sadly we didn't make it to the final one. It was a great project where we could learn a lot, but it was quite intense as well, so much so that I kind of over-relied on other 'soon to be continued' projects.
 
-<!-- TODO KIM: in May you wrote "Would I take on manipulator assignments after this? Ask me again once the challenge is over". One sentence here with your answer would be a nice callback. -->
+In May I said to ask me again about manipulator assignments once the challenge was over. So, would I do it again? Yes, I'm definitely open for more manipulator work! And next time I would love to use [MuJoCo](https://mujoco.org/) for it, which we didn't do for this challenge.
 
 ## It's not a project until it's signed
 
-So sadly, I learned one of the main lessons of freelancing the hard way, namely, to not reserve your time for a project until the contract has been signed. One of those happened quite recently, but there have been 3 other (potential) projects that fell through, just at the moment that you present or are in the final negotiations of the project. With the first ones, the rejections felt hard, especially when potential clients ghost you without a clear reason. Not that it gets any easier, especially when you have already imagined the entire project in front of you, but perhaps you get over it quicker? But knowing all of this, I still managed to have a couple of really slow months that could have been a little bit more filled with projects.
+So sadly, I learned one of the main lessons of freelancing the hard way, namely, to not reserve your time for a project until the contract has been signed. In the last 20 months, a few (potential) projects fell through, just at the moment that you present or are in the final negotiations of the project. With the first ones, the rejections felt hard, especially when potential clients ghost you without a clear reason. Not that it gets any easier, especially when you have already imagined the entire project in front of you, but perhaps you get over it quicker? But knowing all of this, I still managed to have a couple of really slow months that could have been a little bit more filled with projects.
 
-<!-- TODO KIM: what do you do differently now? One or two sentences, this is the part other freelancers will want to know. -->
+So what do I do differently now? I always try to keep multiple lines in the water, and I don't save myself anymore for a project that hasn't committed to me yet either. I also try to get from the initial proposal to the actual planning as soon as possible. Feelings will still get hurt, but there are always other possibilities to get excited about (like Windows on the buildfarm!).
 
 ## Travel and meetups
 
@@ -63,6 +63,8 @@ I'm particularly excited about this project because it allows me to work in the 
 
 This project also allows me to really do things properly in terms of agentic coding. Dealing with something as important as the ROS buildfarm infrastructure, I can't just simply go by with 'Hi! Please put windows on the buildfarm, make no mistakes please thank you!', because that is guaranteed to be a bad time. I spent 3 weeks on prototyping, reading up, making a plan and harnessing up my coding agents. Because according to the [OSRF policy on AI use](https://osralliance.org/osrf-policy-on-the-use-of-generative-tools-in-contributions/), I need to understand every edit the agent makes and see if it is sensible.
 
+I'm planning to write a couple of separate blog posts about getting Windows on the buildfarm, so more on that later!
+
 ## So... what about the content?
 
 Yes, I haven't forgotten the tip by the wise bald man mentioned in my [previous blog post](freelancing_1year.md), and yes, that is something that I could have done in my downtime. I have tried to make a more intricate video (like about the AI for Industry Challenge), but with all the traveling that was pretty difficult to do! So for now this blog post is all I have time for, sadly.
@@ -75,7 +77,7 @@ Also, my secret agenda was to see if this could become a second flow of income, 
 
 So the great thing about having your own company is that you are so much more aware of what goes on with running a business. Since I have a limited company, this means that it pays me a salary. I had a grant for half a year where that was compensated for (which was nice to build up a buffer), but from August I could pay myself! It's not a high salary for sure, much lower than what I used to earn, but plenty to cover my personal bills and upkeep at home. But man... there goes a lot on behind the scenes of salary handling. You wouldn't believe how much tax, pension and social contributions are dropped from the initial amount before it hits your personal bank account. And that nice little buffer I had built up evaporated very quickly with just a little time of unbilled work. Quite daunting actually, and I'm happy that I can now start building that up again.
 
-Sadly, it also meant that I now have to say goodbye to my nice workspace at the [Game Habitat DevHub](https://gamehabitat.se/devhub). I initially had to look for a bigger office due to a project that (you guessed it) ghosted me, so I had already canceled my desk ahead of time. Now that it fell through, I'm back to a home office instead. I was looking at sharing an office with others before, but with the little buffer I had and the extra administrative burden, it simply wasn't the time. So my cats just have to deal with having a little bit more of me around.
+Sadly, it also meant that I now have to say goodbye to my nice workspace at the [Game Habitat DevHub](https://gamehabitat.se/devhub). I was looking for a bigger office for a project that (you guessed it) didn't go through, and I had already canceled my desk ahead of time. So now I'm back to a home office instead. I was looking at sharing an office with others before, but with the little buffer I had and the extra administrative burden, it simply wasn't the time. So my cats just have to deal with having a little bit more of me around.
 
 Still, it would be awesome to have a space to do more robotics hardware... so it is something to aim towards for the future.
 
@@ -89,6 +91,6 @@ So let's see what it brings! Can there be a shared space where we can conduct ou
 
 In May I ended with "let's see how I am able to manage this enterprise called myself". Well... it survived a couple of slow months, it lost an office, and it ended up with exactly the kind of open source work I was hoping for. I'll take that!
 
-So for 2027 I'm keeping the plan simple: build that buffer back up, get Windows running on the buildfarm, and not clear my calendar for anything that doesn't have a signature on it. And perhaps I'll finally finish a video, but no promises there :sweat_smile:.
+So for 2027 I'm keeping the plan simple: build that buffer back up, get Windows running on the buildfarm (and write about it!), and not clear my calendar for anything that doesn't have a signature on it. And perhaps I'll finally finish a video, but no promises there :sweat_smile:.
 
 And if you have a robotics project in mind, [feel free to reach out](/)! I promise to only get excited once the contract is signed :wink:.
