@@ -1,5 +1,5 @@
 ---
-title: "Free roaming for 20 month: Current consulting updates"
+title: "Free roaming for 20 months: Current consulting updates"
 date:
   created: 2026-12-17
   updated: 2026-12-17
@@ -18,62 +18,77 @@ links:
 <script data-goatcounter="https://knmcguire.goatcounter.com/count"
 async src="//gc.zgo.at/count.js"></script>
 
-[![](images/kim_aichallenge.png){width=100}](freelancing_1year_8months.md)
+<!-- TODO KIM: new picture. Save it as images/freelancing_20months.png, or change the name here and below -->
+[![](images/freelancing_20months.png){width=100}](freelancing_1year_8months.md)
 
 
-_A full year into freelancing, and yep, we're officially doing this for real now. In this post, I'm sharing what changed after setting up my company, what projects and open-source things are currently on my plate, and what I'm still learning the hard way about balancing contracts, content, travel, and my sanity._
+_20 months of freelancing, and no, I still don't have it all figured out! In this post, I'm sharing how the robot challenge went, why I really need to stop getting excited about projects that aren't signed yet, and how I ended up trying to get Windows onto the ROS buildfarm (yes, really!). Spoiler: my cats have a new office mate..._
 
 
 <!-- more -->
-![image](images/kim_aichallenge.png){width=500 .center}
-*<p style="text-align: center;">Working on the AI for industry challenge in my new office and setup.</p>*
+![image](images/freelancing_20months.png){width=500 .center}
+*<p style="text-align: center;">TODO KIM: new caption</p>*
 
 ## Seems like I've done a lot?
 
-It's been a year and half (and a few months), where I started Freelancing, and almost a year since I started my limited company for contracting. So you would say thing are running smooth as butter and I have assignments ongoing on speed dial. Sad to dissapoint you, but no that is not exactly the case. However, I feel that I've learned so much more now than I have before, and progress is better than the end goal! Especiaally if it is not clear what the end goal yet andn to be frank, with the volatile state that Robotics is in right now, sorry I mean, Phycical AI, it's just unclear where the field will end up!
+It's been a year and a half (and a few months) since I started freelancing, and almost a year since I started my limited company for contracting. So you would say things are running smooth as butter and I have assignments on speed dial. Sad to disappoint you, but no, that is not exactly the case. However, I feel that I've learned so much more now than I had before, and progress is better than the end goal! Especially if it's not clear yet what that end goal is, and to be frank, with the volatile state that Robotics is in right now, sorry I mean, Physical AI, it's just unclear where the field will end up!
 
-At least I have finalized a couple of projects, and have now a couple of clients that I can now refer too if people ask 'does kim actually do great work', which is nice to have! Also still amazed with the great varierty of work I've done, from drones, to underwater robots to manupulators and now I am doing open source CI work! And I'm also learning the trade of taming coding agents to do my bidding and not ruin my PC (or the code base) in the process. However, also some hard lessons to learn, like to not get overly excited about projects that haven't been signed.
+At least I have finalized a couple of projects, and I now have a couple of clients I can refer to if people ask 'does Kim actually do great work?', which is nice to have! I'm also still amazed by the great variety of work I've done, from drones, to underwater robots, to manipulators, and now I am doing open source CI work! And I'm also learning the trade of taming coding agents to do my bidding and not ruin my PC (or the code base) in the process. However, there were also some hard lessons to learn, like not getting overly excited about projects that haven't been signed.
 
-## What happened?
+## What happened with the challenge?
 
-Ofcourse I have great fun with theh project where I joined team B-robotized for the AI for industry challenge. Unfortunately, with challenges, once you are out of the race, that's the end of the project, and that is also what happened. We made it to the qualifying round but early August we found  out that sadly we didn't make it to the qualifying round. It was a great project were we could learn a lot, but it was quite intense as well, so much so that I kind of overrelied on other soon to be continued projects.
+Of course I had great fun with the project where I joined team [b-robotized](https://en.b-robotized.com/) for the [AI for Industry Challenge](https://www.intrinsic.ai/events/ai-for-industry-challenge). Unfortunately, with challenges, once you are out of the race, that's the end of the project, and that is also what happened. We made it through the qualification and into the first official round, but in early August we found out that sadly we didn't make it to the final one. It was a great project where we could learn a lot, but it was quite intense as well, so much so that I kind of over-relied on other 'soon to be continued' projects.
 
-So sadly, I learned one of the main lessons of freelancing the hard way, namely, reserving your time on a project until contracts have been signed. One of that happeend quite recently, but there have been 3 other (potential) projects that fell through, just at the moment that you present or are in the final negotiations of the project. At the first ones, the rejections felt hard, especially when potential clients ghost you without an clear reason. Not that it gets any easier, especially when you have already imagined the entire project in front of you, but perhaps you get over it quicker? But knowing all of this I still managed to have a couple of really slow months that could have been a little bit more filled with projects.
+<!-- TODO KIM: in May you wrote "Would I take on manipulator assignments after this? Ask me again once the challenge is over". One sentence here with your answer would be a nice callback. -->
+
+## It's not a project until it's signed
+
+So sadly, I learned one of the main lessons of freelancing the hard way, namely, to not reserve your time for a project until the contract has been signed. One of those happened quite recently, but there have been 3 other (potential) projects that fell through, just at the moment that you present or are in the final negotiations of the project. With the first ones, the rejections felt hard, especially when potential clients ghost you without a clear reason. Not that it gets any easier, especially when you have already imagined the entire project in front of you, but perhaps you get over it quicker? But knowing all of this, I still managed to have a couple of really slow months that could have been a little bit more filled with projects.
+
+<!-- TODO KIM: what do you do differently now? One or two sentences, this is the part other freelancers will want to know. -->
 
 ## Travel and meetups
 
-So after an quiet August I just did other things in the mean time to keep myself busy So the month of september started out with some events within the Nordics here in Sweden. I was invited to join the Nordic Tech week to help out organizing an ROS meetup by Scailabs, to co-join the Physical AI day. This was organized by MagasinX, which is an new and upcoming robotics and physical AI hub tailored to giving robotic companies a space to develop and most importantly to test. Also I met a lot of new people here from the stockholm region, which is also close to Vasterås where quite some robotics events 
+So after a quiet August, I just did other things in the meantime to keep myself busy. September started with not one but two ROS meetups here in Sweden! The [first one was in Stockholm](https://discourse.openrobotics.org/t/ros-meet-up-stockholm-nordic-tech-week-september-8th/57373), which I organized together with Scailabs during [Nordic Tech Week](https://www.nordictechweek.org/). This was at [MagasinX](https://www.magasinx.com/), a new and upcoming hub that gives robotics companies a space to develop and, most importantly, to test. A week later we had [the second one in Malmö](https://discourse.openrobotics.org/t/2nd-ros-meetup-malmo-sweden-autonomy-september-15th/57579), right after the [Autonomy conference](https://www.autonomyconf.com/) organized by the Malmö-based robotics company [Staer](https://staer.ai/), with presentations by them and [Power Stow](https://powerstow.com/).
 
-After that, I was invited to organize a ROS meetup together with the Autonomy convferences organized by Staer, which is a Malmö based robotics company. We had some a couple of people joining from the copenhagen area, and we had presentations by powerStow and Staer, along with presentations by me about the AI for industry challenge. 
+Then off to [ROSCon Global](https://roscon.ros.org/) in Toronto, where I was in the program committee as well. It's my favorite conference of the year, where I get to meet all of the lovely people of the open robotics community. We managed to get together a super impromptu robots and karaoke side-event, and it was an absolute blast to end the conference singing our hearts out! Afterwards, I joined the [Open Source Summit](https://events.linuxfoundation.org/open-source-summit-europe/) in the nice city of Prague (first time for me!), which now also hosted the [PX4 Developer Summit](https://osselceu2026.sched.com/list/descriptions/type/PX4+Dev+Summit), so 2 flies in one go! Always great to see my friends at [Dronecode](https://dronecode.org/).
 
-In terms of conferences, in September I went to ROSCon global in Toronto, where i was in the program committee as well. My favorite conference of the year where I get to meet all of the lovely people of the open robotics community. We managed to get together a super impormpto robots and karaoke side-event, and that was absolutely a blast to end the conference singin our hearts away! Afterwards, I joined the open source summit again, this time in the nice city of prague (firs time for me!). It's always a pleasure to join and now it also hosted the PX4 summit as well so 2 flies in one go! Always great to see my friends at Drone code. 
-
-So still a bit more events I organized or went to then usual, but I didn't give any talks and only focussed on networking. Due to projects running low it was the great oppertunity to just tell people out loud I was looking for new work, and it succeeded
+So still a few more events than usual (yes, I know, I said I'd be stricter with travel...), but I didn't give any conference talks this time and only focused on networking. With projects running low, it was the great opportunity to just tell people out loud that I was looking for new work, and it worked!
 
 ## Current projects
 
-So happy to say that I've been super busy inn the last couple of months, because I managed to be able to do some work in collaboratation with honu robotics! One project surrounding maritime robotics, and one project for the ROS Buildfarm. For ages there has been the goal to have the ROS buildfarm be able to run Windows and now we actually have the chance to do so due to the wonder project called Pixi. 
+So happy to say that I've been super busy in the last couple of months, because I get to do some work in collaboration with [Honu Robotics](https://honurobotics.com/)! One project is surrounding maritime robotics, and one project is for the [ROS buildfarm](https://github.com/ros-infrastructure/ros_buildfarm). For ages there has been the goal to have the ROS buildfarm be able to run Windows, and now we actually have the chance to do so due to the wonder project called [Pixi](https://pixi.sh/latest/).
 
-I'm in particularly excited about this project because it allows me to work in the open with open source and help out! OFcourse I have dedicated myself to at least spend a day a week on open source (and I have been able to do more than that in the less busy months), but such a big project is quite difficult to just do on the side so it needs dedicated time. At least I don't have to feel guilty missing a good part of the income at least, and allows me to really get to the itty bitty gritty details of the buildfarm and become a more full fledged part of infra.
+I'm particularly excited about this project because it allows me to work in the open with open source and help out! Of course I have dedicated myself to spend at least a day a week on open source (and I have been able to do more than that in the less busy months), but such a big project is quite difficult to just do on the side, so it needs dedicated time. Now I don't have to feel guilty about missing a good part of my income, and it allows me to really get into the itty bitty gritty details of the buildfarm and become a more full-fledged part of infra.
 
-This project also allows me to really do things properly in terms of agentic coding. Dealing with something as important as the ROS buildfarm infrastructure, I can't just simply go by with 'Hi! Please put windows on the buildfarm, make no mistakes please thank you!" because that is guerenteed a bad time. I spent 3 weeks on prototyping, reading up, making a plan and harnessing up my coding agents. Because according the the OSRA AI use rules, I need to understand every edit the agent makes and see if it is sensable. 
+This project also allows me to really do things properly in terms of agentic coding. Dealing with something as important as the ROS buildfarm infrastructure, I can't just simply go by with 'Hi! Please put windows on the buildfarm, make no mistakes please thank you!', because that is guaranteed to be a bad time. I spent 3 weeks on prototyping, reading up, making a plan and harnessing up my coding agents. Because according to the [OSRF policy on AI use](https://osralliance.org/osrf-policy-on-the-use-of-generative-tools-in-contributions/), I need to understand every edit the agent makes and see if it is sensible.
 
 ## So... what about the content?
 
-Yes I haven't forgottne the tip by the wise bald man mentioned in my previous blogpost, and yes that is something  that I could have done in my down time. I have tried to make a more intrecreate vidoe (like about the AI for industry) but witih all the traveling that was pretty difficult to do! So for now the blogpost was all I have time for sadly.
+Yes, I haven't forgotten the tip by the wise bald man mentioned in my [previous blog post](freelancing_1year.md), and yes, that is something that I could have done in my downtime. I have tried to make a more intricate video (like about the AI for Industry Challenge), but with all the traveling that was pretty difficult to do! So for now this blog post is all I have time for, sadly.
 
-And there is also the goal where you do it for. Content is a way to get customersr or people interested in your work, but work I've done a year ago still generate some interest today, so it is more about the amount of effort. Also, my secret agenda, is to see if this could be something that can be more of a second flow of income so I can dedicate all of my time to open source. Now that I have new wclients, and a project where I can spended billing hours on open source work, that now already have a part of my goals met... so I need to iterate the reason why I want to perhaps reach out. Not comopletely sure yet but stay tuned.
+And there is also the question of what you do it for. Content is a way to get customers or people interested in your work, but work I've done a year ago still generates some interest today, so it's more about the effort you put in than about how often you post. My [ROS 2 on Windows post](windows_with_robotics.md) is what got me into the ROS infrastructure team in the first place, and look what I'm working on now!
+
+Also, my secret agenda was to see if this could become a second flow of income, so I could dedicate all of my time to open source. Now that I have new clients, and a project where I can spend billable hours on open source work, a part of that goal has already been met... so I need to rethink the reason why I want to reach out. Not completely sure yet, but stay tuned.
 
 ## Organizational changes
 
-So great thing is of having your own company, you are so much more aware of what goes on with  running a business. Since I have a limited company, this means that it pays me a salary. I had a grant for an half an year where that was compensated for (which was nice to build up buffer), but from august I could pay myself! It's not an high salary for sure, much lower than what I used to earn, but plenty to cover my personal expensises bills and upkeep at home. But man... there goes alot behind the scenes of salary handling. You wouldn't believe how many taxes, pension and social benefits is dropped from the initial amount before it hits your personal bank account. And that nice little buffer I had build up evaorated very quickly with just a little time of unbilled work. Quite daunting actually, and happy that I can now start building that up again.
+So the great thing about having your own company is that you are so much more aware of what goes on with running a business. Since I have a limited company, this means that it pays me a salary. I had a grant for half a year where that was compensated for (which was nice to build up a buffer), but from August I could pay myself! It's not a high salary for sure, much lower than what I used to earn, but plenty to cover my personal bills and upkeep at home. But man... there goes a lot on behind the scenes of salary handling. You wouldn't believe how much tax, pension and social contributions are dropped from the initial amount before it hits your personal bank account. And that nice little buffer I had built up evaporated very quickly with just a little time of unbilled work. Quite daunting actually, and I'm happy that I can now start building that up again.
 
-Sadly, it also meant that I now have to say good bye to my nice workspace at the Game habitat. I initially had to look for a bigger office due to an project that (you guessed it) ghosted me, so I had to cancel my desk ahead of time. NOw that it fell through I'm back to an home office instead. I was looking at sharing the office with others before but with the little buffer I had and the extra administrative burden, it simple wasn't the time. So my cats just have to deal with having a little bit more of me around. 
+Sadly, it also meant that I now have to say goodbye to my nice workspace at the [Game Habitat DevHub](https://gamehabitat.se/devhub). I initially had to look for a bigger office due to a project that (you guessed it) ghosted me, so I had already canceled my desk ahead of time. Now that it fell through, I'm back to a home office instead. I was looking at sharing an office with others before, but with the little buffer I had and the extra administrative burden, it simply wasn't the time. So my cats just have to deal with having a little bit more of me around.
 
-Still, it would be awesome to have a space to do more robotics hardware.... so it is something to aim towards for the future.
+Still, it would be awesome to have a space to do more robotics hardware... so it is something to aim towards for the future.
 
 ## Robotics in Sweden
 
-But maybe my works can be elsewere So my meetup in Stockholm before got me in contact with some robotics companies there, where it was clear that there was an very active commiunity around there. But around Malmö things are brewing as well! As of short, there has been plans and grants awarded to start up a robotics institute right here in Malmö!
+But maybe that space can be found elsewhere! My meetup in Stockholm got me in contact with some robotics companies there, and it was clear that there is a very active community. But around Malmö things are brewing as well! Just this month, a big grant was awarded to start up a [national robotics cluster](https://iucsyd.se/excellenssatsningen-robotikkluster-i-sverige-mojliggor-inkubator-och-testbadd-hos-iuc-syd-i-malmo/), and the plan is to have a robotics test bed and incubator right here in Malmö! The funding for that part still needs to be applied for, so fingers crossed.
 
-So let's see what it bring! Can there be a shared space where we can conduct our experiments? perhaps interact with the university here, or organize hacketons/meetups, perhaps in the future organize a regional ROSCon? I'll keep my eyes open! It would be nice have the robotics community flourish right around the corner. 
+So let's see what it brings! Can there be a shared space where we can conduct our experiments? Perhaps interact with the university here, or organize hackathons/meetups, or perhaps in the future organize a regional ROSCon? I'll keep my eyes open! It would be nice to have the robotics community flourish right around the corner.
+
+## So, how is that enterprise called "myself" doing?
+
+In May I ended with "let's see how I am able to manage this enterprise called myself". Well... it survived a couple of slow months, it lost an office, and it ended up with exactly the kind of open source work I was hoping for. I'll take that!
+
+So for 2027 I'm keeping the plan simple: build that buffer back up, get Windows running on the buildfarm, and not clear my calendar for anything that doesn't have a signature on it. And perhaps I'll finally finish a video, but no promises there :sweat_smile:.
+
+And if you have a robotics project in mind, [feel free to reach out](/)! I promise to only get excited once the contract is signed :wink:.
