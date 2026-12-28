@@ -2,13 +2,13 @@
 title: "Free roaming for 20 months: Current consulting updates"
 date:
   created: 2026-12-17
-  updated: 2026-12-17
-draft: true
+  updated: 2026-12-28
+draft: false
 categories: 
     - personal
 authors:
   - kim
-comments: false
+comments: true
 links:
   - Going through the AI for Industry Challenge: https://www.mcguirerobotics.com/blog/2026/09/01/going-through-the-ai-for-industry-challenge/
   - One year of Freelancing: https://www.mcguirerobotics.com/blog/2026/05/07/one-year-of-freelancing-i-guess-were-doing-this-for-real-now/
@@ -20,15 +20,15 @@ links:
 async src="//gc.zgo.at/count.js"></script>
 
 <!-- TODO KIM: new picture. Save it as images/freelancing_20months.png, or change the name here and below -->
-[![](images/freelancing_20months.png){width=100}](freelancing_1year_8months.md)
+[![](images/home_office.jpg){width=100}](freelancing_1year_8months.md)
 
 
 _20 months of freelancing, and no, I still don't have it all figured out! In this post, I'm sharing how the robot challenge went, why I really need to stop getting excited about projects that aren't signed yet, and how I ended up trying to get Windows onto the ROS buildfarm (yes, really). Spoiler: my cats have a new office mate..._
 
 
 <!-- more -->
-![image](images/freelancing_20months.png){width=500 .center}
-*<p style="text-align: center;">TODO KIM: new caption</p>*
+![image](images/home_office.png){width=500 .center}
+*<p style="text-align: center;">Back at the home office, no complains of the cats yet!</p>*
 
 ## Seems like I've done a lot?
 
@@ -48,7 +48,7 @@ In May I said to ask me again about manipulator assignments once the challenge w
 
 So sadly, I learned one of the main lessons of freelancing the hard way, namely, to not reserve your time for a project until the contract has been signed. In the last 20 months, a few (potential) projects fell through, right at the moment that I was presenting my plan or already in the final negotiations. With the first ones, the rejections felt hard, especially when potential clients ghost you without a clear reason. Not that it gets any easier, especially when you have already imagined the entire project in front of you, but perhaps you get over it quicker? But knowing all of this, I still managed to have a couple of really slow months that could have been a little bit more filled with projects.
 
-My accountant pointed me to a Swedish saying: "nothing is signed until it is signed". But I always start thinking about the potential of a project right away, so for me it needs to be a bit stricter: the project does not exist until it's signed.
+My accountant pointed me to a Swedish saying: "Inget undertecknat tills det är undertecknat" which means "Nothing is signed until it is signed". But I always start thinking about the potential of a project right away, so for me it needs to be a bit stricter: "the project does not exist until it's signed".
 
 So, what do I do differently now? Until something is signed, I keep multiple lines in the water, and I don't keep my calendar free anymore for a project that hasn't committed to me yet either. I also try to get from the initial proposal to the actual planning as soon as possible. Feelings will still get hurt, but there are always other possibilities to get excited about (like Windows on the buildfarm). And luckily, the clients I did end up working with have been great!
 
@@ -92,4 +92,6 @@ I enjoyed [being the roboticist among the game developers](https://www.mcguirero
 
 What I do miss at home is a space to do more robotics hardware, so that is something to aim towards for the future. And maybe that space can be found somewhere around here. My meetup in Stockholm got me in contact with some robotics companies there, and it was clear that there is a very active community. And around Malmö things are brewing as well. Just this month, a [national robotics cluster](https://iucsyd.se/excellenssatsningen-robotikkluster-i-sverige-mojliggor-inkubator-och-testbadd-hos-iuc-syd-i-malmo/) got a big research grant, with Lund University as one of the partners. There are also plans for a robotics test bed and incubator right here in Malmö! That part isn't funded yet, so fingers crossed.
 
-Let's see what it brings. Can there be a shared space where we can conduct our experiments? Perhaps interact with the university here, or organize hackathons/meetups, or perhaps in the future organize a regional ROSCon? I'll keep my eyes open. It would be nice to have the robotics community flourish right around the corner.
+Let's see what it brings. Can there be a shared space where we can conduct our experiments? Perhaps interact with the university here, or organize hackathons/meetups, or perhaps in the future organize a regional ROSCon? I'll keep my eyes open. It would be nice to have the robotics community flourish right around the corner. 
+
+In the mean time, I'm still committed for the general world wide robotics community, starting with [FOSDEM Robotics & Simulation devroom](https://fosdem.org/2027/schedule/track/robotics/)  in Brussels, so hope to see you there! 
