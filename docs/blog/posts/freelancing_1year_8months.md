@@ -27,7 +27,7 @@ _20 months of freelancing, and no, I still don't have it all figured out! In thi
 
 
 <!-- more -->
-![image](images/home_office.png){width=500 .center}
+![image](images/home_office.jpg){width=500 .center}
 *<p style="text-align: center;">Back at the home office, no complains of the cats yet!</p>*
 
 ## Seems like I've done a lot?
