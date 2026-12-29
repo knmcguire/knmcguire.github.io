@@ -1,4 +1,4 @@
-[project]
+[workspace]
 channels = ["conda-forge"]
 name = "knmcguire.github.io"
 platforms = ["win-64"]
