@@ -54,7 +54,7 @@ As mentioned in my [previous freelancing blogpost](freelancing_1year_8months.md)
 * [build.ros2.org](https://build.ros2.org) for packaging
 * [ci.ros2.org](https://ci.ros2.org) for CI of the core packages
 
-Maintaining both of these is quite a lot of work for the Infrastructure PMC, so the hope is to eventually move everything to the buildfarm alone. For a long time, the big blocker was Windows: it has no native package manager to install the dependencies of each package separately. Thanks to the wonderful [Pixi](https://pixi.sh) project, which uses conda packages, that is now technically possible. This project was meant to jumpstart that.
+Maintaining both of these is quite a lot of work for the Infrastructure PMC, so the hope is to eventually move everything to the buildfarm alone. For a long time, the big blocker was Windows: it has no native package manager to install the dependencies of each package separately. Thanks to the wonderful [Pixi](https://pixi.sh) project by prefix.dev, which uses conda packages, that is now technically possible. This project was meant to jumpstart that.
 
 
 However, that didn't mean we could just copy-paste what has already been done on ci.ros2.org (kudos to Chris Lalancette for implementing that!). ci.ros2.org uses one curated environment with all the dependencies for the whole of ROS 2. The buildfarm works in a decentralized way instead: for each package, it creates an environment with exactly the dependencies listed in that package's package.xml. The scripts, job steps and Dockerfiles are all generated from templates per package, instead of one Dockerfile and set of scripts that cover the entirety of ROS 2.
@@ -103,24 +103,30 @@ Then we head over to the task containers. They receive the Pixi files and instal
 
 ## Implementation strategy
 
-Going into all the details would be too much for this (supposedly lightweight!) blogpost, so I'll leave those to the PRs and the tracking ticket. But there definitely was a strategy, and you can follow it in the green diamonds of the image above:
+Going into all the details would be too much for this (supposedly lightweight!) blogpost, so I'll leave those to the PRs and the [Windows on the buildfarm tracking issue](https://github.com/ros-infrastructure/ros_buildfarm/issues/1165). But there definitely was a strategy, and you can follow it in the green diamonds of the image above:
 
 * [#1170](https://github.com/ros-infrastructure/ros_buildfarm/pull/1170) makes job generation work on my Windows machine at all.
 * [#1172](https://github.com/ros-infrastructure/ros_buildfarm/pull/1172) adds the Windows: conda mapping, while putting guards on the other job types so they don't break in the meantime.
 * [#1173](https://github.com/ros-infrastructure/ros_buildfarm/pull/1173) and [#1174](https://github.com/ros-infrastructure/ros_buildfarm/pull/1174) add the Dockerfile templates and their rendering.
-* [#1177](https://github.com/ros-infrastructure/ros_buildfarm/pull/1177) resolves the dependencies with rosdep and generates the Pixi files. For this we also needed to add conda keys to rosdep, which has been merged already.
+* [#1177](https://github.com/ros-infrastructure/ros_buildfarm/pull/1177) resolves the dependencies with rosdep and generates the Pixi files. For this we also needed to add conda rules to rosdistro for rosdep, which have been merged already.
 * [#1178](https://github.com/ros-infrastructure/ros_buildfarm/pull/1178) uses those Pixi files to install the dependencies in the task containers.
 * [#1181](https://github.com/ros-infrastructure/ros_buildfarm/pull/1181) adjusts the environment so the task containers run properly as Windows containers.
 
-Up to this point, I could do everything locally. From [#1184](https://github.com/ros-infrastructure/ros_buildfarm/pull/1184) on, the Jenkins job steps are generated as batch scripts, so we can actually start testing on the test buildfarm. You might think that would be the first thing to try, but it was much handier to try things out locally first. Now that the jobs run on the test buildfarm, we can start with the fine-tuning, like retries for Pixi ([#1190](https://github.com/ros-infrastructure/ros_buildfarm/pull/1190)) and cleanup scripts. What really needs cleaning up might only become apparent after running the jobs for a longer period of time.
+Up to this point, I could do everything locally. From [#1184](https://github.com/ros-infrastructure/ros_buildfarm/pull/1184) on, the Jenkins job steps are generated as batch scripts, so we can actually start testing on the test buildfarm. You might think that would be the first thing to try, but it was much handier to try things out locally first. Now that the jobs run on the test buildfarm, we can start with the fine-tuning, like retries for Pixi ([#1190](https://github.com/ros-infrastructure/ros_buildfarm/pull/1190)) and cleanup scripts. What really needs cleaning up might only become apparent after running the jobs for a longer period of time. And yes, it works! So far, four kinds of Windows jobs have run green on the test buildfarm: devel jobs for ament_package (a Python package) and osrf_testing_tools_cpp (a plain CMake package), a PR job, and a prototype CI job that builds 54 packages up to rcutils. Over the holidays, the devel and CI jobs run on a timer, so we can see how they behave without anyone watching.
+
+One rule I kept throughout: the output for the Ubuntu jobs had to stay byte-for-byte the same, checked against a baseline. That held for every PR up to #1184, so the reviewers only had to judge the Windows part and nobody had to worry about breaking the Linux buildfarm. #1190 is the one deliberate exception: the Windows retries reuse the same git retry script as Linux, so its text in the Linux jobs changes a little, but what the Linux jobs do stays the same.
 
 And if you were wondering: absolutely, I used coding agents for this. But no, I did not pick the largest model there is and say "Please put Windows on the buildfarm, make no mistakes". I spent a lot of time designing the plan, the harness and how to use the agents as efficiently as I could. That took a long time, but as soon as that was in place, the shinkansen was off.
 
+Of course I reviewed and tested everything myself, and I've had lengthy discussions with my agents about why certain things were implemented in a certain way. That way I understood the buildfarm even better! In any case, the rules in the [OSRF policy on generative tools](https://github.com/openrobotics/osra-policies-and-procedures/blob/main/OSRF%20Policy%20on%20the%20Use%20of%20Generative%20Tools%20(%E2%80%9CGenerative%20AI%E2%80%9D)%20in%20Contributions.md) are clear. Pro tip: add these rules to your agent harness, and your agent will flat out refuse to do the commits and write the PR descriptions for you, even when you're tired and just want to get things over with (ugh, ugh). We are all still learning how to work properly in this new way.
+
 ## What can still be improved?
 
-As mentioned before, the biggest limitation is that we don't have official ROS conda packages yet. So for now, devel and PR jobs only work for packages without any ROS dependencies, like ament_package. That doesn't mean we're stuck though. CI jobs follow the same pattern, so I was able to run a prototype CI build ahead of time, up to rcutils (which needed some more conda keys). Since ament_package only exercises the Python side of things, the CI build also taught us that MSBuild needs some extra build arguments to make it work (in particular for the double install).
+As mentioned before, the biggest limitation is that we don't have official ROS conda packages yet. So for now, devel and PR jobs only work for packages without any ROS dependencies, like ament_package and osrf_testing_tools_cpp. That doesn't mean we're stuck though. CI jobs follow the same pattern, so I was able to run a prototype CI build ahead of time, up to rcutils (which needed some more conda keys). Since ament_package only exercises the Python side of things, the CI build also taught us that MSBuild needs some extra build arguments to make it work (in particular for the double install).
 
-The conda/Pixi handling can also be improved. rosdep can read conda keys, but it can't install conda packages with Pixi yet. That's a future improvement, but there are PRs open for that <!-- TODO KIM: link the rosdep PR -->. There is also [pixi-ros](https://github.com/ruben-arts/pixi-ros), which is still experimental but worth keeping an eye on if it becomes more official. Pixi also already has retries built in, so it's a matter of reigniting the discussion on its repository about our use case, and then we wouldn't need a separate retry script anymore. And we need to add conda-forge keys for all of the core ROS packages, but we can do that as we go.
+The conda/Pixi handling can also be improved. rosdep can resolve conda keys, but it can't install them with Pixi, so for now ros_buildfarm writes the pixi.toml itself. There is also [pixi-ros](https://github.com/ruben-arts/pixi-ros), which is still experimental but worth keeping an eye on if it becomes more official. Pixi also already has retries built in, so it's a matter of reigniting the [discussion on its repository](https://github.com/prefix-dev/pixi/issues/1994) about our use case, and then we wouldn't need a separate retry script anymore. And we need conda rules for the dependencies of all the core ROS packages. The 28 that the CI prototype needed are now waiting for review in rosdistro, and the rest we can add as we go.
+
+The Windows images are also quite big: about 17 GB for the generator image and 27 GB for each task image (luckily they share layers on a worker), and nothing cleans them up yet on the Windows workers. Smaller images, or caching the Pixi downloads, would make life easier for the servers.
 
 Otherwise, these jobs need to be battle-tested for a longer period of time, first on the test buildfarm and eventually on the actual buildfarm!
 
@@ -128,14 +134,6 @@ Otherwise, these jobs need to be battle-tested for a longer period of time, firs
 
 Sadly, this open source project is coming to an end. It's rare to find opportunities like this, but one thing is for certain: I understand the buildfarm much, much better now. I had been coasting in the half-beginner, half-intermediate phase for a bit too long, and this really propelled me towards being an expert infra person, which I'm really thankful for. It's also a long-running effort that I can keep following in my open source time.
 
-My plans are to complete the devel and PR jobs (limited to packages without ROS dependencies for now), and to set up CI jobs following the same recipe, now that I know the prototype works. And then hopefully someone can take up the torch of building ROS conda packages on the buildfarm. Of course I hope I can be involved with that, and if not, I hope they'll read my tickets and this blogpost!
+My plans are to get the PR stack reviewed and merged, and to set up proper CI jobs following the same recipe, now that I know the prototype works. Windows workers for the real buildfarm are already being worked on by the infrastructure team ([cookbook-ros-buildfarm#214](https://github.com/ros-infrastructure/cookbook-ros-buildfarm/pull/214)). And then hopefully someone can take up the torch of building ROS conda packages on the buildfarm. Of course I hope I can be involved with that, and if not, I hope they'll read my tickets and this blogpost! If you want to follow along, the [tracking issue](https://github.com/ros-infrastructure/ros_buildfarm/issues/1165) has the list of PRs and the next plans.
 
 Many thanks to Honu Robotics for this opportunity. And for anyone thinking "I've been wanting someone to take care of this, or to build that new feature for an OSRF project, but we don't have time for it": I would LOVE to take on more deep-dive open source projects like this.
-
-<!--
-Notes KIM:
-% pixi tool by prefix for resolving dependencies
-% batch instead of bash.
-% pixi retries as well.
-% smaller server
--->
