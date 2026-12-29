@@ -10,13 +10,16 @@ authors:
   - kim
 comments: false
 links:
+  - "Windows on the buildfarm tracking issue": https://github.com/ros-infrastructure/ros_buildfarm/issues/1165
+  - "Discourse: Windows implementation ongoing on the Buildfarm": https://discourse.openrobotics.org/t/windows-implementation-ongoing-on-the-buildfarm/61057
+  - "Robotics on Windows, Are You Mad?!": https://www.mcguirerobotics.com/blog/2025/03/14/robotics-on-windows-are-you-mad/
+  - "ROS 2: Across the Windows-Verse": https://www.mcguirerobotics.com/blog/2025/06/02/ros-2-across-the-windows-verse/
   - "Free roaming for 20 months: Current consulting updates": https://www.mcguirerobotics.com/blog/2026/12/17/free-roaming-for-20-months-current-consulting-updates/
 ---
 
 <script data-goatcounter="https://knmcguire.goatcounter.com/count"
 async src="//gc.zgo.at/count.js"></script>
 
-<!-- TODO KIM: header picture. Save it as images/windowsonbuildfarm.png, or change the name here and below -->
 [![](images/windowsonbuildfarm.png){width=100}](windows_on_the_buildfarm.md)
 
 
@@ -26,7 +29,7 @@ _For the last two months I've been working on getting Windows onto the ROS 2 bui
 <!-- more -->
 
 ![image](images/windowsonbuildfarm.png){width=500 .center}
-*<p style="text-align: center;">TBD</p>*
+*<p style="text-align: center;">The updated logo now windows is ready to go on the buildfarm! Adapted from the <a href="https://infrastructure.openrobotics.org/">OSRA Infrastructure Project</a> logo, with a window added.</p>*
 
 ## Releasing your ROS package
 
@@ -92,8 +95,19 @@ Now we're getting closer to what I've been doing, because the buildfarm has been
 * Package versions are kept consistent through the apt cache, which "should" be the same in both the generator and the task containers.
 * Packages are built with GCC and Make.
 
+<div class="pr-map" markdown="span">
 ![image](images/buildfarm_windows.png){ .center}
-*<p style="text-align: center;">The same chain for Windows. The blue parts are Windows specific, and the green diamonds show which ros_buildfarm PR addresses which part.</p>*
+<a href="https://github.com/ros-infrastructure/ros_buildfarm/pull/1170" target="_blank" rel="noopener" title="ros_buildfarm#1170: Make path parse and executable finding OS agnostic (port #1167)" aria-label="ros_buildfarm#1170: Make path parse and executable finding OS agnostic (port #1167)" style="left: 8.16%; top: 15.65%; width: 5.40%; height: 10.14%;"></a>
+<a href="https://github.com/ros-infrastructure/ros_buildfarm/pull/1172" target="_blank" rel="noopener" title="ros_buildfarm#1172: Add Windows-conda targets with guards" aria-label="ros_buildfarm#1172: Add Windows-conda targets with guards" style="left: 19.61%; top: 27.33%; width: 5.49%; height: 9.81%;"></a>
+<a href="https://github.com/ros-infrastructure/ros_buildfarm/pull/1173" target="_blank" rel="noopener" title="ros_buildfarm#1173: Add a Windows devel task-generator Dockerfile template" aria-label="ros_buildfarm#1173: Add a Windows devel task-generator Dockerfile template" style="left: 45.75%; top: 34.47%; width: 5.49%; height: 9.98%;"></a>
+<a href="https://github.com/ros-infrastructure/ros_buildfarm/pull/1174" target="_blank" rel="noopener" title="ros_buildfarm#1174: Devel job generation accepts windows targets and generate dockerfile" aria-label="ros_buildfarm#1174: Devel job generation accepts windows targets and generate dockerfile" style="left: 51.97%; top: 26.76%; width: 5.49%; height: 9.98%;"></a>
+<a href="https://github.com/ros-infrastructure/ros_buildfarm/pull/1177" target="_blank" rel="noopener" title="ros_buildfarm#1177: Generate and lock a Pixi environment for Windows devel jobs" aria-label="ros_buildfarm#1177: Generate and lock a Pixi environment for Windows devel jobs" style="left: 57.19%; top: 51.74%; width: 5.53%; height: 9.81%;"></a>
+<a href="https://github.com/ros-infrastructure/ros_buildfarm/pull/1178" target="_blank" rel="noopener" title="ros_buildfarm#1178: Add Windows devel task Dockerfiles that install from the Pixi lock" aria-label="ros_buildfarm#1178: Add Windows devel task Dockerfiles that install from the Pixi lock" style="left: 86.35%; top: 36.01%; width: 5.44%; height: 9.73%;"></a>
+<a href="https://github.com/ros-infrastructure/ros_buildfarm/pull/1181" target="_blank" rel="noopener" title="ros_buildfarm#1181: Run the devel build scripts on Windows" aria-label="ros_buildfarm#1181: Run the devel build scripts on Windows" style="left: 86.57%; top: 54.74%; width: 5.44%; height: 9.98%;"></a>
+<a href="https://github.com/ros-infrastructure/ros_buildfarm/pull/1184" target="_blank" rel="noopener" title="ros_buildfarm#1184: Generate Windows devel jobs with batch build steps" aria-label="ros_buildfarm#1184: Generate Windows devel jobs with batch build steps" style="left: 15.16%; top: 44.04%; width: 5.44%; height: 9.73%;"></a>
+<a href="https://github.com/ros-infrastructure/ros_buildfarm/pull/1190" target="_blank" rel="noopener" title="ros_buildfarm#1190: Git and pixi retries script on windows devel jobs" aria-label="ros_buildfarm#1190: Git and pixi retries script on windows devel jobs" style="left: 67.99%; top: 39.09%; width: 5.53%; height: 9.89%;"></a>
+</div>
+*<p style="text-align: center;">The same chain for Windows. The blue parts are Windows specific, and the green diamonds show which ros_buildfarm PR addresses which part (click a diamond to open its PR).</p>*
 
 So all of these needed to be addressed. First of all, generating jobs locally had to work on Windows 11 at all, since that is what I developed on for a big part of the project (at least the first month). The Jenkins job steps on the Windows runners run as batch scripts instead of shell scripts. Then we added the package format mapping (Windows: conda, versus Ubuntu: deb), and Windows Dockerfile templates, which the Jenkins steps use to render the generator Dockerfile. Windows containers also need to run on the same Windows Server version as the host, so the runner and all containers use Windows Server 2025.
 
@@ -132,8 +146,8 @@ Otherwise, these jobs need to be battle-tested for a longer period of time, firs
 
 ## What's next?
 
-Sadly, this open source project is coming to an end. It's rare to find opportunities like this, but one thing is for certain: I understand the buildfarm much, much better now. I had been coasting in the half-beginner, half-intermediate phase for a bit too long, and this really propelled me towards being an expert infra person, which I'm really thankful for. It's also a long-running effort that I can keep following in my open source time.
+The funded part of this project wraps up at the end of the year, but don't worry, I'm not going to drop it like it's hot! It's rare to find opportunities like this, but one thing is for certain: I understand the buildfarm much, much better now. I had been coasting in the half-beginner, half-intermediate phase for a bit too long, and this really propelled me towards being an expert infra person, which I'm really thankful for.
 
-My plans are to get the PR stack reviewed and merged, and to set up proper CI jobs following the same recipe, now that I know the prototype works. Windows workers for the real buildfarm are already being worked on by the infrastructure team ([cookbook-ros-buildfarm#214](https://github.com/ros-infrastructure/cookbook-ros-buildfarm/pull/214)). And then hopefully someone can take up the torch of building ROS conda packages on the buildfarm. Of course I hope I can be involved with that, and if not, I hope they'll read my tickets and this blogpost! If you want to follow along, the [tracking issue](https://github.com/ros-infrastructure/ros_buildfarm/issues/1165) has the list of PRs and the next plans.
+So I'll keep supervising this in my open source time, and work on getting it all the way to running CI jobs. My plans are to get the PR stack reviewed and merged, and to set up proper CI jobs following the same recipe, now that I know the prototype works. Windows workers for the real buildfarm are already being worked on by the infrastructure team ([cookbook-ros-buildfarm#214](https://github.com/ros-infrastructure/cookbook-ros-buildfarm/pull/214)). And then hopefully someone can take up the torch of building ROS conda packages on the buildfarm. Of course I hope I can be involved with that, and if not, I hope they'll read my tickets and this blogpost! If you want to follow along, the [tracking issue](https://github.com/ros-infrastructure/ros_buildfarm/issues/1165) has the list of PRs and the next plans. And if you have thoughts on the design choices, like batch scripts instead of bash or one Pixi lock file per job, please join the discussion in my [Discourse post](https://discourse.openrobotics.org/t/windows-implementation-ongoing-on-the-buildfarm/61057)!
 
 Many thanks to Honu Robotics for this opportunity. And for anyone thinking "I've been wanting someone to take care of this, or to build that new feature for an OSRF project, but we don't have time for it": I would LOVE to take on more deep-dive open source projects like this.

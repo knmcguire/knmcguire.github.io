@@ -49,3 +49,19 @@ div.label-container a.skill-label:hover {
 h1, h2, h3, .md-header__topic {
   font-family: 'Space Grotesk', Roboto, sans-serif;
 }
+
+/* Clickable areas on top of an image */
+.pr-map {
+  position: relative;
+}
+
+.pr-map a {
+  position: absolute;
+  border-radius: 20%;
+}
+
+.pr-map a:hover,
+.pr-map a:focus {
+  outline: 3px solid #27788b;
+  background-color: rgba(39, 120, 139, 0.15);
+}
