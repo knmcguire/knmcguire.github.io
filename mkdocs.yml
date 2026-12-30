@@ -41,6 +41,7 @@ not_in_nav: |
   projects/*
   blog/o3de_blogposts/*
   blog/old_bitcraze_blogposts/*  
+  blog/preview/*
 
 
 extra_css:
